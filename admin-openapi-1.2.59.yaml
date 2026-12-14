@@ -5170,7 +5170,7 @@ paths:
                     type: string
                     example: Job is scheduled for delete, the conversions created by this job will be removed
         '400':
-          description: 'Bad Request: the job is not finished yet, or its delete is already scheduled'
+          description: 'Bad Request: the job is not finished yet, is older than 90 days, or its delete is already scheduled'
           content:
             application/json:
               schema:
@@ -5197,7 +5197,7 @@ paths:
         - Only a job with status `finished` can be deleted.
         - The delete runs in the background: conversions created by the job are removed and reports are updated.
         - Conversions that the job only edited (existing conversions) are not reverted.
-        - Conversions are removed only for jobs uploaded in the last 90 days.
+        - Only jobs uploaded in the last 90 days can be deleted; older jobs return a 400 error (same limit as the Import page in the panel).
         - After the call, the job no longer shows in Find All Jobs. Find Job By Id still returns it with status `deleted`.
       security:
         - API Key Param: []
