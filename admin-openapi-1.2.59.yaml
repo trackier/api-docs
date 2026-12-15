@@ -5152,6 +5152,55 @@ paths:
       description: Use this endpoint to fetch job
       security:
         - API Key Param: []
+    delete:
+      summary: Delete Job Conversions
+      tags:
+        - Network
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                    example: Job is scheduled for delete, the conversions created by this job will be removed
+        '400':
+          description: 'Bad Request: the job is not finished yet, is older than 90 days, or its delete is already scheduled'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      $ref: ./models/error.v1.yaml
+        '404':
+          description: Job not found, or already deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      $ref: ./models/error.v1.yaml
+      description: |-
+        Use this endpoint to delete the conversions uploaded by a Bulk Upload Conversions (`POST /v2/conversions/bulkUpload`) job. Pass the `job.id` returned by the bulk upload.
+
+        - Only a job with status `finished` can be deleted.
+        - The delete runs in the background: conversions created by the job are removed and reports are updated.
+        - Conversions that the job only edited (existing conversions) are not reverted.
+        - Only jobs uploaded in the last 90 days can be deleted; older jobs return a 400 error (same limit as the Import page in the panel).
+        - After the call, the job no longer shows in Find All Jobs. Find Job By Id still returns it with status `deleted`.
+      security:
+        - API Key Param: []
   '/v2/advertisers/{advertiser_id}/caps':
     get:
       summary: Find All Advertiser Caps
