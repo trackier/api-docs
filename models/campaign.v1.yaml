@@ -188,7 +188,7 @@ properties:
     default: 1
   overrideAppNameWithCsvValues:
     type: integer
-    default: null
+    nullable: true
   overrideCreativeName:
     type: string
     x-stoplight:

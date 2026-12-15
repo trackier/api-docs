@@ -63,7 +63,6 @@ properties:
       - clicks
       - grossRevenue
       - impression
-      - impression
     description: '`clicks`: clicks excluding rejected clicks'
   hourly:
     x-stoplight:
@@ -88,8 +87,7 @@ properties:
     minimum: 0
   enablePerMinuteCap:
     type: number
-    x-stoplight:
-      id: zpu88o5fnezpl
+    nullable: true
     minimum: 0
     maximum: 1
   pauseResources:
