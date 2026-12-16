@@ -49,22 +49,24 @@ properties:
           type: number
         num:
           type: number
-        denum:
+        denom:
           type: number
   type:
     type: string
     enum:
-      - click
-      - impression
+      - category
+      - manual
+      - tags
   model:
     type: string
     enum:
       - cpa
-      - cps
-      - cpi
       - cpc
       - cpm
       - cpi
+      - cps
+      - cpl
+      - any
   maxp:
     type: number
     nullable: true

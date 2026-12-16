@@ -121,30 +121,37 @@ properties:
     type: string
     x-stoplight:
       id: vao2092q2b9c8
+    nullable: true
   referrer_campaign:
     type: string
     x-stoplight:
       id: zdrog8vcou49p
+    nullable: true
   gaid:
     type: string
     x-stoplight:
       id: aox5lrds46q7j
+    nullable: true
   idfa:
     type: string
     x-stoplight:
       id: 2k3qvgk7r6bkq
+    nullable: true
   app_id:
     type: string
     x-stoplight:
       id: a5fa7g8k0bl6r
+    nullable: true
   app_name:
     type: string
     x-stoplight:
       id: ypdc1ont47vaf
+    nullable: true
   creative_name:
     type: string
     x-stoplight:
       id: fmnabqmah8j76
+    nullable: true
   payout:
     type: number
     x-stoplight:
@@ -157,6 +164,7 @@ properties:
     type: string
     x-stoplight:
       id: ti1xdc4n1qefb
+    nullable: true
   is_rejected:
     type: integer
     x-stoplight:
@@ -167,6 +175,7 @@ properties:
     type: string
     x-stoplight:
       id: 9gfj38gtt7xz2
+    nullable: true
   conn:
     type: string
     x-stoplight:
@@ -187,6 +196,7 @@ properties:
     type: string
     x-stoplight:
       id: w0909ldwkrbhc
+    nullable: true
   campaign_id:
     type: integer
     x-stoplight:

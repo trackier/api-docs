@@ -41,6 +41,7 @@ properties:
   variable:
     type: string
     enum:
+      - source
       - p1
       - p2
       - p3
@@ -51,6 +52,11 @@ properties:
       - p8
       - p9
       - p10
+      - p11
+      - p12
+      - p13
+      - p14
+      - p15
       - sub1
       - sub2
       - sub3
@@ -61,7 +67,21 @@ properties:
       - sub8
       - sub9
       - sub10
-      - source
+      - sub11
+      - sub12
+      - sub13
+      - sub14
+      - sub15
+      - sub16
+      - sub17
+      - sub18
+      - sub19
+      - sub20
+      - sub21
+      - sub22
+      - sub23
+      - sub24
+      - sub25
   allowedValues:
     type: array
     uniqueItems: true

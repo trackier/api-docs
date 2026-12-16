@@ -19,6 +19,7 @@ properties:
       - landing
       - prelanding
       - targeting_group
+      - unilink
   description:
     type: string
   ruleVariable:
@@ -39,6 +40,31 @@ properties:
     enum:
       - active
       - paused
+  endHour:
+    type: integer
+  startHour:
+    type: integer
+  timezone:
+    type: string
+  publisherSetting:
+    type: string
+    enum:
+      - include
+      - exclude
+  publisherIds:
+    type: array
+    items:
+      type: string
+  visibility:
+    type: string
+    enum:
+      - public
+      - private
+  iurl:
+    type: string
+    description: Impression URL
+  campaignId:
+    type: string
   created:
     type: string
     format: date-time
