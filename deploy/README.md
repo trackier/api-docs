@@ -18,3 +18,11 @@ Public docs: https://api-docs.trackier.io (replaced Stoplight on 2026-12-16).
   `telemetry: false`, `withDefaultFonts: false`, `mcp`/`agent` disabled. Only Inter comes from Google Fonts.
 - To bump Scalar: change `SCALAR_VERSION` in `build.sh`, re-check option names in `@scalar/types`
   (`dist/api-reference/api-reference-configuration.d.ts`), rebuild and check no request goes to a `scalar.com` host.
+
+## Pages
+- `/` Admin API: `admin-openapi-1.2.59.yaml` in this repo.
+- `/publisher/` Publisher API: `openapi-1.0.0.yaml` from github.com/trackier/perf-pub-api-docs (master), fetched at
+  build time. Edit that repo, then run `deploy/deploy.sh` here to publish.
+- `index.html` is a template for both pages (`__API__`, `__SPEC__`, `__PAGE_TITLE__`, ... filled by `build.sh`).
+- nginx changes are not deployed by `deploy.sh`: copy `deploy/api-docs.trackier.io.conf` to
+  `/etc/nginx/sites-available/` on api-server, `sudo nginx -t`, then `sudo systemctl reload nginx`.

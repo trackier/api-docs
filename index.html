@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Trackier Admin API Documentation</title>
-    <meta name="description" content="Trackier Admin REST API reference: authentication, campaigns, publishers, conversions, reports and more.">
+    <title>__PAGE_TITLE__</title>
+    <meta name="description" content="__DESC__">
     <link rel="icon" href="/favicon.ico">
-    <link rel="canonical" href="https://api-docs.trackier.io/">
+    <link rel="canonical" href="https://api-docs.trackier.io__PATH__">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Trackier">
-    <meta property="og:title" content="Trackier Admin API Documentation">
-    <meta property="og:description" content="Trackier Admin REST API reference: authentication, campaigns, publishers, conversions, reports and more.">
-    <meta property="og:url" content="https://api-docs.trackier.io/">
+    <meta property="og:title" content="__PAGE_TITLE__">
+    <meta property="og:description" content="__DESC__">
+    <meta property="og:url" content="https://api-docs.trackier.io__PATH__">
     <meta property="og:image" content="https://api-docs.trackier.io/assets/trackier-logo.png">
     <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,22 +19,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="/assets/trackier.css?v=__BUILD__" rel="stylesheet">
   </head>
-  <body>
+  <body data-api="__API__">
     <header class="trk-header" id="trk-header">
       <a class="trk-brand" href="https://trackier.com" rel="noopener"><img src="/assets/trackier-logo.png?v=__BUILD__" alt="Trackier by CloudStuff" height="34"></a>
-      <span class="trk-title">Admin API Reference</span>
+      <nav class="trk-tabs" aria-label="API">
+        <a href="/" data-api="admin">Admin API</a>
+        <a href="/publisher/" data-api="publisher">Publisher API</a>
+      </nav>
       <nav class="trk-links">
-        <a href="/admin-openapi.yaml">OpenAPI spec</a>
+        <a href="__SPEC__">OpenAPI spec</a>
         <a href="mailto:support@trackier.com">support@trackier.com</a>
         <a href="https://trackier.com" rel="noopener">trackier.com</a>
       </nav>
     </header>
-    <noscript>This page needs JavaScript. The raw OpenAPI spec is at <a href="/admin-openapi.yaml">/admin-openapi.yaml</a>.</noscript>
+    <noscript>This page needs JavaScript. The raw OpenAPI spec is at <a href="__SPEC__">__SPEC__</a>.</noscript>
     <div id="app"></div>
     <script src="/assets/scalar-api-reference-1.88.1.standalone.js"></script>
     <script>
       Scalar.createApiReference('#app', {
-        url: '/admin-openapi.yaml?v=__BUILD__',
+        url: '__SPEC__?v=__BUILD__',
         layout: 'modern',
         darkMode: false,
         theme: 'none',
@@ -63,7 +66,7 @@
         orderRequiredPropertiesFirst: true,
         // Default slugs are lower-cased, which merges the tags 'Reports' and 'reports' and hides 13 operations.
         generateTagSlug: function (tag) { return tag.name.trim().replace(/\s+/g, '-'); },
-        metaData: { title: 'Trackier Admin API Documentation' }
+        metaData: { title: '__PAGE_TITLE__' }
       });
     </script>
     <footer class="trk-footer">

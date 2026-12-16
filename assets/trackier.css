@@ -71,13 +71,19 @@ body { margin: 0; font-family: var(--scalar-font); }
   font-family: var(--scalar-font); font-size: 14px;
 }
 .trk-brand img { display: block; height: 32px; width: auto; }
-.trk-title { color: #44516b; font-weight: 500; padding-left: 16px; border-left: 1px solid #e1e6f0; }
+.trk-tabs { display: flex; gap: 4px; padding-left: 16px; border-left: 1px solid #e1e6f0; }
+.trk-tabs a { color: #44516b; font-weight: 500; text-decoration: none; padding: 6px 12px; border-radius: 6px; }
+.trk-tabs a:hover { color: var(--trk-blue); background: #f0f4ff; }
+body[data-api="admin"] .trk-tabs a[data-api="admin"],
+body[data-api="publisher"] .trk-tabs a[data-api="publisher"] { color: var(--trk-blue); background: #e8efff; }
 .trk-links { margin-left: auto; display: flex; gap: 20px; }
 .trk-links a { color: #44516b; text-decoration: none; }
 .trk-links a:hover { color: var(--trk-blue); }
 .trk-header .trk-links a:focus-visible, .trk-brand:focus-visible { outline: 2px solid var(--trk-blue); outline-offset: 2px; }
 @media (max-width: 760px) {
-  .trk-title, .trk-links a:not(:first-child) { display: none; }
+  .trk-links a:not(:first-child) { display: none; }
+    .trk-tabs { padding-left: 8px; }
+    .trk-tabs a { padding: 6px 8px; }
 }
 
 /* Footer */
@@ -91,8 +97,11 @@ body { margin: 0; font-family: var(--scalar-font); }
 /* Dark mode: Scalar puts .dark-mode on body */
 body.dark-mode .trk-header, body.dark-mode .trk-footer { background: #0d1220; border-color: #25304a; }
 body.dark-mode .trk-brand img { background: #fff; padding: 3px 8px; border-radius: 6px; box-sizing: content-box; }
-body.dark-mode .trk-title, body.dark-mode .trk-links a { color: #aab4c8; }
-body.dark-mode .trk-title { border-color: #25304a; }
+body.dark-mode .trk-tabs a, body.dark-mode .trk-links a { color: #aab4c8; }
+body.dark-mode .trk-tabs { border-color: #25304a; }
+body.dark-mode .trk-tabs a:hover { background: #1a2340; color: #8fb0ff; }
+body.dark-mode[data-api="admin"] .trk-tabs a[data-api="admin"],
+body.dark-mode[data-api="publisher"] .trk-tabs a[data-api="publisher"] { background: #1a2340; color: #8fb0ff; }
 body.dark-mode .trk-links a:hover, body.dark-mode .trk-footer a { color: #8fb0ff; }
 body.dark-mode .trk-footer { color: #7d89a3; }
 
