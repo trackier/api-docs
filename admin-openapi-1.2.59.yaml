@@ -21,7 +21,7 @@ info:
     name: API Support
     email: support@trackier.com
   x-logo:
-    url: 'https://trackier.com/blog/wp-content/uploads/2019/02/dark-logo.png'
+    url: '/assets/trackier-logo.png'
 servers:
   - url: 'https://api.trackier.com'
 paths:

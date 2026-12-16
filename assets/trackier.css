@@ -1,0 +1,18 @@
+/* Sidebar: brand logo only (not the Redocly footer icon) */
+#trackier .menu-content img[alt="logo"] {
+	width: 150px;
+	margin: 10px auto;
+}
+#trackier .menu-content img[alt="redocly logo"] {
+	width: 16px;
+	height: 16px;
+	margin: 0 6px 0 0;
+	vertical-align: middle;
+}
+@media (min-width: 900px) {
+	#trackier .menu-content {
+		width: 20%;
+		top: 0 !important;
+		height: 100vh !important;
+	}
+}
