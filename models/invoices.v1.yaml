@@ -33,9 +33,8 @@ properties:
     type: string
     description: Currency code
   amount:
-    type:
-      - number
-      - 'null'
+    type: number
+    nullable: true
     minimum: 0
     description: Invoice total amount
   created:

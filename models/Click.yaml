@@ -24,15 +24,13 @@ properties:
     x-stoplight:
       id: 5ibk4ia0zbg4w
   landing_page_long_id:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
     x-stoplight:
       id: pyesz17ml2fg3
   source:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
     x-stoplight:
       id: jonqm2cpxp2n9
   ipaddr:
@@ -72,9 +70,8 @@ properties:
     x-stoplight:
       id: 9j62v10breuy2
   referrer:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
     x-stoplight:
       id: c8t714agrnps4
   is_unique:
@@ -84,45 +81,35 @@ properties:
     minimum: 0
     maximum: 1
   p1:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p2:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p3:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p4:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p5:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p6:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p7:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p8:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p9:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p10:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
     x-stoplight:
       id: 0o1jdwpeg2xy4
   created:
@@ -225,15 +212,13 @@ properties:
     x-stoplight:
       id: pa3jasq77twzm
   landing_page_id:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
     x-stoplight:
       id: snuwbq40aeluk
   landing_page_name:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
     x-stoplight:
       id: t4x1r5gcllr3l
 required:
