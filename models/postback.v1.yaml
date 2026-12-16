@@ -7,9 +7,8 @@ properties:
   event:
     type: string
   eventId:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   type:
     type: string
   data:

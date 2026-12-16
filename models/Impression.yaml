@@ -60,9 +60,8 @@ properties:
   id:
     type: string
   source:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   ipaddr:
     type: string
   city:
@@ -72,45 +71,35 @@ properties:
   isp:
     type: string
   p1:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p2:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p3:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p4:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p5:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p6:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p7:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p8:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p9:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   p10:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   os:
     type: string
   referer:
@@ -122,33 +111,26 @@ properties:
   revenue:
     type: number
   gaid:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   idfa:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   app_id:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   app_name:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   android_id:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   cr_name:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   sl:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   brand:
     type: string
   conn:
@@ -191,14 +173,11 @@ properties:
   external_offer_id:
     type: string
   url_id:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   url_long_id:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   url_title:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true

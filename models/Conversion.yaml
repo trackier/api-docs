@@ -97,9 +97,8 @@ properties:
   click_id:
     type: string
   source:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   elapsed_time:
     type: integer
   click_time:
@@ -241,41 +240,33 @@ properties:
   external_offer_id:
     type: string
   goal_id:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   goal_name:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   goal_value:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   url_id:
-    type:
-      - integer
-      - 'null'
+    type: integer
+    nullable: true
   url_long_id:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   url_title:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   coupon:
     type: string
   dl:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   vta:
     type: integer
   user_id:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
   utms:
     type: string
   utmd:

@@ -7,25 +7,67 @@
     <meta name="description" content="Trackier Admin REST API reference: authentication, campaigns, publishers, conversions, reports and more.">
     <link rel="icon" href="/favicon.ico">
     <link rel="canonical" href="https://api-docs.trackier.io/">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700|Roboto:300,400,700" rel="stylesheet">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Trackier">
+    <meta property="og:title" content="Trackier Admin API Documentation">
+    <meta property="og:description" content="Trackier Admin REST API reference: authentication, campaigns, publishers, conversions, reports and more.">
+    <meta property="og:url" content="https://api-docs.trackier.io/">
+    <meta property="og:image" content="https://api-docs.trackier.io/assets/trackier-logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="/assets/trackier.css" rel="stylesheet">
-    <style>body { margin: 0; padding: 0; }</style>
   </head>
-  <body id="trackier">
+  <body>
+    <header class="trk-header" id="trk-header">
+      <a class="trk-brand" href="https://trackier.com" rel="noopener"><img src="/assets/trackier-logo.png" alt="Trackier by CloudStuff" height="34"></a>
+      <span class="trk-title">Admin API Reference</span>
+      <nav class="trk-links">
+        <a href="/admin-openapi.yaml">OpenAPI spec</a>
+        <a href="mailto:support@trackier.com">support@trackier.com</a>
+        <a href="https://trackier.com" rel="noopener">trackier.com</a>
+      </nav>
+    </header>
     <noscript>This page needs JavaScript. The raw OpenAPI spec is at <a href="/admin-openapi.yaml">/admin-openapi.yaml</a>.</noscript>
-    <div id="container"></div>
-    <script src="/assets/redoc-2.5.4.standalone.js"></script>
+    <div id="app"></div>
+    <script src="/assets/scalar-api-reference-1.88.1.standalone.js"></script>
     <script>
-      Redoc.init('/admin-openapi.yaml?v=__BUILD__', {
-        scrollYOffset: 0,
-        hideDownloadButtons: false,
-        expandResponses: '200,201',
-        pathInMiddlePanel: true,
-        sortTagsAlphabetically: false,
-        theme: {
-          typography: { fontFamily: 'Roboto, sans-serif', headings: { fontFamily: 'Montserrat, sans-serif' } }
-        }
-      }, document.getElementById('container'));
+      Scalar.createApiReference('#app', {
+        url: '/admin-openapi.yaml?v=__BUILD__',
+        layout: 'modern',
+        darkMode: false,
+        theme: 'none',
+        withDefaultFonts: false,
+        telemetry: false,
+        mcp: { disabled: true },
+        agent: { disabled: true },
+        hideClientButton: true,
+        hideTestRequestButton: true,
+        showDeveloperTools: 'never',
+        persistAuth: false,
+        hideDarkModeToggle: false,
+        searchHotKey: 'k',
+        defaultHttpClient: { targetKey: 'shell', clientKey: 'curl' },
+        hiddenClients: {
+          c: true, clojure: true, csharp: true, dart: true, fsharp: true, java: true, js: true,
+          julia: true, kotlin: true, objc: true, ocaml: true, powershell: true, r: true,
+          ruby: true, rust: true, swift: true, http: true, angular: true,
+          shell: ['httpie', 'wget']
+        },
+        featuredClients: ['shell/curl', 'php/curl', 'node/fetch', 'python/requests', 'go/native'],
+        defaultOpenFirstTag: false,
+        expandAllModelSections: false,
+        documentDownloadType: 'yaml',
+        operationTitleSource: 'summary',
+        orderRequiredPropertiesFirst: true,
+        // Default slugs are lower-cased, which merges the tags 'Reports' and 'reports' and hides 13 operations.
+        generateTagSlug: function (tag) { return tag.name.trim().replace(/\s+/g, '-'); },
+        metaData: { title: 'Trackier Admin API Documentation' }
+      });
     </script>
+    <footer class="trk-footer">
+      &copy; Trackier &middot; <a href="https://trackier.com" rel="noopener">trackier.com</a> &middot; <a href="mailto:support@trackier.com">support@trackier.com</a>
+    </footer>
   </body>
 </html>
