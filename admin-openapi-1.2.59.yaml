@@ -1,15 +1,21 @@
 openapi: 3.0.0
 info:
-  title: Trackier Admin API Docs
+  title: Trackier Admin API
   version: v2
   description: |
     # Introduction
-    The Trackier API is designed for developers, engineers, or anyone else who’s comfortable creating custom-coded solutions or integrating with RESTful APIs.
-    Base URL
-      <li>URL : https://api.trackier.com</li>
-      <li>Description : Main server</li>
 
-    # HTTP Status Code
+    The Trackier API is designed for developers, engineers, or anyone else who's comfortable creating custom-coded solutions or integrating with RESTful APIs.
+
+    ## Base URL
+
+    | | |
+    |---|---|
+    | URL | `https://api.trackier.com` |
+    | Description | Main server |
+
+    ## HTTP status codes
+
     Review all global errors for the Trackier API so you can get back to work fast.
 
     Every error response has `success: false` and an `errors` array. Each error has a `statusCode`, a `code`, a `codeMsg` and a readable `message`.
@@ -33,26 +39,40 @@ info:
     | 500 | 112 | SERVICE_NOT_AVAILABLE | A service needed for this operation is not available at the moment |
     | 503 | 503 | WRITE_SERVICE_UNAVAILABLE | The system is under maintenance and only read operations are allowed |
 
-    # Rate Limit
+    ## Rate limit
+
     Each API key can make 1000 requests per minute. After that, requests fail with status 429 until the minute is over. Every response has these headers:
-      - Rate-Limit-Total: requests allowed per minute
-      - Rate-Limit-Remaining: requests left in the current minute
-      - Rate-Limit-Reset: time when the limit resets (UTC epoch seconds)
+
+    - `Rate-Limit-Total`: requests allowed per minute
+    - `Rate-Limit-Remaining`: requests left in the current minute
+    - `Rate-Limit-Reset`: time when the limit resets (UTC epoch seconds)
 
     Some reports have their own lower limits.
 
-    # Authentication
-    Trackier API endpoints can be authenticated via:
-      - Header: x-api-key
-      - Query Param: ?apiKey=
+    ## Authentication
+
+    Trackier API endpoints can be authenticated via either of the following:
+
+    - Header: `x-api-key`
+    - Query parameter: `?apiKey=`
+
+    Example request using the header:
+
+    ```bash
+    curl 'https://api.trackier.com/v2/publishers' \
+      -H 'x-api-key: YOUR_API_KEY'
+    ```
   termsOfService: 'https://trackier.com/terms-of-service/'
   contact:
     name: API Support
     email: support@trackier.com
   x-logo:
-    url: 'https://trackier.com/blog/wp-content/uploads/2019/02/dark-logo.png'
+    url: '/assets/trackier-logo.png'
 servers:
   - url: 'https://api.trackier.com'
+security:
+  - ApiKeyHeader: []
+  - API Key Param: []
 paths:
   /v2/offers/incent:
     get:
@@ -131,6 +151,7 @@ paths:
         - &filters[objective][]=cpi&filters[objective][]=cpa
         - &filters[geo][]=IN&filters[geo][]=US
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -344,6 +365,7 @@ paths:
         - Assigned managers are returned in the `managers` array (`id`, `hash_id`, `name`, `email`). The listing does not return the flat `manager` object; use Find Publisher by ID if you need it.
         - For large accounts, request smaller pages with `limit` and fetch the next page by sending the `lastId` from the previous response. This avoids request timeouts.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -448,6 +470,7 @@ paths:
 
         If another publisher already uses the email, the request fails with `Duplicate Email! Another user with ID: <id> exists with this email`.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -463,7 +486,7 @@ paths:
         in: path
         required: true
     get:
-      summary: Find Publisher by ID
+      summary: Find publisher by ID
       tags:
         - Manage Publishers
       responses:
@@ -541,6 +564,7 @@ paths:
       description: Get a single publisher
       parameters: []
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     delete:
       summary: Delete a publisher
@@ -578,6 +602,7 @@ paths:
       tags:
         - Manage Publishers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     post:
       summary: Edit a publisher
@@ -683,14 +708,16 @@ paths:
       tags:
         - Manage Publishers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   /v2/publishers/bulk:
     post:
-      summary: Bulk Create Publishers
+      summary: Bulk create publishers
       operationId: post-v2-publishers-bulk
       tags:
         - Manage Publishers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: |-
         Create up to 500 publishers in one request. To add more, split them into batches of 500.
@@ -873,11 +900,12 @@ paths:
         description: Publisher ID in numeric or hash id format
         required: true
     get:
-      summary: Get All Sub Accounts of Publisher
+      summary: Get all sub accounts of publisher
       operationId: get-v2-publisher-subaccount
       tags:
         - Manage Publishers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -906,11 +934,12 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Get All Sub Accounts of Publisher
     post:
-      summary: Create Sub Account for Publisher
+      summary: Create sub account for publisher
       operationId: post-v2-publisher-subaccount
       tags:
         - Manage Publishers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -959,11 +988,12 @@ paths:
         description: Sub Account ID in numeric or hash id format
         required: true
     get:
-      summary: Find Sub Account of Publisher By Id
+      summary: Find sub account of publisher by ID
       operationId: publisher-sub-account-findById
       tags:
         - Manage Publishers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -990,11 +1020,12 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Find Sub Account of Publisher By Id
     post:
-      summary: Edit Sub Account of Publisher
+      summary: Edit sub account of publisher
       operationId: publisher-sub-account-edit
       tags:
         - Manage Publishers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         description: Schema To Edit a Sub Account of Publisher
@@ -1029,11 +1060,12 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Edit Sub Account of Publisher
     delete:
-      summary: Delete Sub Account of Publisher
+      summary: Delete sub account of publisher
       operationId: publisher-sub-account-delete
       tags:
         - Manage Publishers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -1073,11 +1105,12 @@ paths:
         description: Advertiser ID in numeric or hash id format
         required: true
     get:
-      summary: Get All Sub Accounts of Advertiser
+      summary: Get all sub accounts of advertiser
       operationId: get-v2-advertiser-subaccount
       tags:
         - Manage Advertisers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -1106,11 +1139,12 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Get All Sub Accounts of Advertiser
     post:
-      summary: Create Sub Account for Advertiser
+      summary: Create sub account for advertiser
       operationId: post-v2-advertiser-subaccount
       tags:
         - Manage Advertisers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -1159,11 +1193,12 @@ paths:
         description: Sub Account ID in numeric or hash id format
         required: true
     get:
-      summary: Find Sub Account of Advertiser By Id
+      summary: Find sub account of advertiser by ID
       operationId: advertiser-sub-account-findById
       tags:
         - Manage Advertisers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -1190,11 +1225,12 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Find Sub Account of Advertiser By Id
     post:
-      summary: Edit Sub Account of Advertiser
+      summary: Edit sub account of advertiser
       operationId: advertiser-sub-account-edit
       tags:
         - Manage Advertisers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         description: Schema To Edit a Sub Account of Advertiser
@@ -1229,11 +1265,12 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Edit Sub Account of Advertiser
     delete:
-      summary: Delete Sub Account of Advertiser
+      summary: Delete sub account of advertiser
       operationId: advertiser-sub-account-delete
       tags:
         - Manage Advertisers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -1266,7 +1303,7 @@ paths:
       description: Delete Sub Account of Advertiser
   /v2/advertisers:
     get:
-      summary: Find All Advertisers
+      summary: Find all advertisers
       tags:
         - Manage Advertisers
       responses:
@@ -1329,6 +1366,7 @@ paths:
           name: limit
           description: 'Limit the number of records (default: 5000)'
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     post:
       summary: Create an advertiser
@@ -1368,6 +1406,7 @@ paths:
       tags:
         - Manage Advertisers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   '/v2/advertisers/{id}':
     parameters:
@@ -1404,9 +1443,10 @@ paths:
       operationId: advertiser-findOne
       description: Get a single advertiser
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     post:
-      summary: Update an Advertiser
+      summary: Update an advertiser
       operationId: advertiser-edit
       responses:
         '200':
@@ -1443,9 +1483,10 @@ paths:
       tags:
         - Manage Advertisers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     delete:
-      summary: Delete an Advertiser
+      summary: Delete an advertiser
       operationId: advertiser-delete
       responses:
         '200':
@@ -1479,11 +1520,13 @@ paths:
       tags:
         - Manage Advertisers
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   /v2/login:
     post:
-      summary: Basic Login Endpoint
+      summary: Basic login endpoint
       operationId: login
+      security: []
       responses:
         '200':
           description: OK
@@ -1595,7 +1638,7 @@ paths:
         - Network
   /v2/campaigns:
     get:
-      summary: Get All Campaigns
+      summary: Get all campaigns
       tags:
         - Campaigns
       responses:
@@ -1649,6 +1692,7 @@ paths:
         - `filters[tags][]` matches the exact campaign tag name (case sensitive, surrounding spaces ignored).
         - `filters[coupon_code]` returns every campaign the coupon code is linked to.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -1771,7 +1815,7 @@ paths:
           name: limit
           description: 'Limit the number of records (default: 1000, max: 1000)'
     post:
-      summary: Create Campaign
+      summary: Create campaign
       operationId: campaign-create
       responses:
         '200':
@@ -1799,6 +1843,7 @@ paths:
                     items:
                       $ref: ./models/error.v1.yaml
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Campaigns
@@ -1818,7 +1863,7 @@ paths:
         required: true
         description: Campaign Id - numeric or hash ID
     get:
-      summary: Find Campaign by ID
+      summary: Find campaign by ID
       tags:
         - Campaigns
       responses:
@@ -1844,6 +1889,7 @@ paths:
                       $ref: ./models/error.v1.yaml
       operationId: campaign-findOne
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Find a campaign using id
     post:
@@ -1877,6 +1923,7 @@ paths:
       tags:
         - Campaigns
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -1916,6 +1963,7 @@ paths:
       tags:
         - Campaigns
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Delete a campaign with given id
   '/v2/campaigns/{id}/thumbnail':
@@ -1927,7 +1975,7 @@ paths:
         required: true
         description: Campaign ID (Integer Id or hash ID)
     post:
-      summary: Edit Campaign Thumbnail
+      summary: Edit campaign thumbnail
       operationId: campaign-thumbnail-update
       requestBody:
         content:
@@ -1967,10 +2015,11 @@ paths:
       tags:
         - Campaigns
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Edit thumbnail in a campaign with given id
     delete:
-      summary: Delete Campaign Thumbnail
+      summary: Delete campaign thumbnail
       responses:
         '200':
           description: OK
@@ -1998,6 +2047,7 @@ paths:
       tags:
         - Campaigns
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Delete thumbnail in a campaign with given id
       operationId: delete-v2-campaigns-id-thumbnail
@@ -2010,7 +2060,7 @@ paths:
         required: true
         description: Campaign ID (Integer Id or hash ID)
     post:
-      summary: Edit Campaign S2S Tracking Setting
+      summary: Edit campaign S2S tracking setting
       requestBody:
         content:
           multipart/form-data:
@@ -2072,6 +2122,7 @@ paths:
       tags:
         - Campaigns
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Edit Campaign S2S Tracking Setting
       x-stoplight:
@@ -2086,7 +2137,7 @@ paths:
         required: true
         description: Campaign ID (Integer Id or hash ID)
     post:
-      summary: Edit Campaign Impression Tracking Setting
+      summary: Edit campaign impression tracking setting
       requestBody:
         content:
           multipart/form-data:
@@ -2167,6 +2218,7 @@ paths:
       tags:
         - Campaigns
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Edit Campaign Impression Tracking Setting
       x-stoplight:
@@ -2174,7 +2226,7 @@ paths:
       operationId: post-v2-campaigns-id-impression-tracking
   /v2/campaigns/timelines:
     get:
-      summary: Get Campaigns Timelines.
+      summary: Get campaign timelines
       tags:
         - Timelines
       operationId: campaigns-timelines
@@ -2183,6 +2235,7 @@ paths:
 
         - ?start=2022-09-01&end=2022-12-21&page=1
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -2250,7 +2303,7 @@ paths:
                       $ref: ./models/error.v1.yaml
   '/v2/trackingLink/{campId}/{pubId}':
     post:
-      summary: Generate Tracking Link
+      summary: Generate tracking link
       operationId: post-v2-trackingLink-campId-pubId
       description: |-
         Generate a tracking link for a campaign and publisher. Supports both GET and POST methods.
@@ -2259,6 +2312,7 @@ paths:
       tags:
         - Campaigns
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: 4g5bk7ihgc1i5
@@ -2576,6 +2630,7 @@ paths:
       operationId: get-v2-trackingLink-campId-pubId
       description: Get the tracking link of a campaign for a publisher. To add params to the link, use the POST endpoint.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -2635,7 +2690,7 @@ paths:
         required: true
         description: Campaign ID
     get:
-      summary: Find Campaign Caps
+      summary: Find campaign caps
       tags:
         - Campaign Caps
         - Campaigns
@@ -2665,9 +2720,10 @@ paths:
       operationId: caps-findAll
       description: Find caps for campaign
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     post:
-      summary: Create Campaign Cap
+      summary: Create campaign cap
       operationId: cap-create
       responses:
         '200':
@@ -2693,6 +2749,7 @@ paths:
       tags:
         - Campaign Caps
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -2728,7 +2785,7 @@ paths:
         required: true
         description: Cap ID
     post:
-      summary: Edit a Cap
+      summary: Edit a cap
       operationId: edit-campaign-cap
       responses:
         '200':
@@ -2743,6 +2800,7 @@ paths:
                   cap:
                     $ref: ./models/cap.v1.yaml
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -2858,7 +2916,7 @@ paths:
         - Campaign Caps
       description: Edit a campaign cap
     delete:
-      summary: Delete a Cap
+      summary: Delete a cap
       operationId: delete-campaign-cap
       responses:
         '200':
@@ -2884,6 +2942,7 @@ paths:
                     items:
                       $ref: ./models/error.v1.yaml
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Campaign Caps
@@ -2897,7 +2956,7 @@ paths:
         required: true
         description: Campaign ID
     get:
-      summary: FindAll landing pages
+      summary: Find all landing pages
       tags:
         - Landing Pages
       responses:
@@ -2914,10 +2973,11 @@ paths:
                       $ref: ./models/landingpage.v1.yaml
       operationId: landingpages-findAll
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Find all landing pages for a campaign
     post:
-      summary: Create a Landing Page
+      summary: Create a landing page
       operationId: landingpage-create
       responses:
         '200':
@@ -2941,6 +3001,7 @@ paths:
                     items:
                       $ref: ./models/error.v1.yaml
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Landing Pages
@@ -2975,7 +3036,7 @@ paths:
         required: true
         description: landing page id
     post:
-      summary: Edit a Landing Page
+      summary: Edit a landing page
       operationId: edit-landingPage
       responses:
         '200':
@@ -3003,6 +3064,7 @@ paths:
       tags:
         - Landing Pages
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -3130,7 +3192,7 @@ paths:
                   status: paused
       description: Edit a landing page
     delete:
-      summary: Delete a Landing Page
+      summary: Delete a landing page
       operationId: delete-landingPage
       responses:
         '200':
@@ -3158,6 +3220,7 @@ paths:
       tags:
         - Landing Pages
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Delete a landing page
   '/v2/campaigns/{id}/payouts':
@@ -3169,7 +3232,7 @@ paths:
         required: true
         description: Campaign ID
     get:
-      summary: Get Campaign Payouts
+      summary: Get campaign payouts
       responses:
         '200':
           description: OK
@@ -3195,6 +3258,7 @@ paths:
                       $ref: ./models/error.v1.yaml
       operationId: get-v2-campaigns-id-payouts
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Payouts
@@ -3224,6 +3288,7 @@ paths:
                     items:
                       $ref: ./models/error.v1.yaml
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -3273,6 +3338,7 @@ paths:
                     items:
                       $ref: ./models/error.v1.yaml
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -3312,6 +3378,7 @@ paths:
                     items:
                       $ref: ./models/error.v1.yaml
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Payouts
@@ -3325,7 +3392,7 @@ paths:
         required: true
         description: Campaign ID
     get:
-      summary: Get Campaign Goals
+      summary: Get campaign goals
       tags:
         - Campaign Goal
       responses:
@@ -3342,10 +3409,11 @@ paths:
                       $ref: ./models/goal.v1.yaml
       operationId: get-v2-campaigns-id-goals
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Get goals for a campaign
     post:
-      summary: Create Campaign Goal
+      summary: Create campaign goal
       operationId: post-v2-campaigns-id-goals
       responses:
         '200':
@@ -3359,6 +3427,7 @@ paths:
               $ref: '#/components/schemas/GoalCreate'
             examples: {}
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Create goal for a campaign goal
   '/v2/campaigns/{id}/goals/{goalId}':
@@ -3376,7 +3445,7 @@ paths:
         required: true
         description: Goal ID
     post:
-      summary: Edit Campaign Goal
+      summary: Edit campaign goal
       operationId: post-v2-campaigns-id-goals-goalId
       responses:
         '200':
@@ -3406,6 +3475,7 @@ paths:
       tags:
         - Campaign Goal
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -3440,6 +3510,7 @@ paths:
                     items:
                       $ref: ./models/error.v1.yaml
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Campaign Goal
@@ -3453,11 +3524,12 @@ paths:
         required: true
         description: Campaign ID
     post:
-      summary: Edit Campaign PostBack Setting
+      summary: Edit campaign postback setting
       operationId: edit-campaign-postback-setting
       tags:
         - Campaigns
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         description: 'Note: Array of BlacklistPostbackPubs and WhitelistPostbackPubs Will Replace The Old Values'
@@ -3566,7 +3638,7 @@ paths:
       operationId: get-v2-campaigns-categories
   /v2/campaigns/status:
     post:
-      summary: Bulk Campaign Status Change
+      summary: Bulk campaign status change
       operationId: post-v2-campaigns-status
       responses:
         '200':
@@ -3593,6 +3665,7 @@ paths:
         - Campaigns
       description: Use this endpoint to change the status of multiple campaigns in one request
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -3619,7 +3692,7 @@ paths:
                 - status
   /v2/publishers/assign-managers:
     post:
-      summary: Bulk Assign Managers
+      summary: Bulk assign managers
       operationId: post-v2-bulk-assign-managers
       responses:
         '200':
@@ -3681,6 +3754,7 @@ paths:
                     $ref: ./models/error.v1.yaml
       description: Use this endpoint to bulk update publisher-manager assignments.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -3733,7 +3807,7 @@ paths:
     parameters: []
   /v2/campaigns/bulkEdit:
     post:
-      summary: Bulk Campaign Edit
+      summary: Bulk campaign edit
       operationId: post-v2-bulk-campaign-edit
       responses:
         '200':
@@ -3760,6 +3834,7 @@ paths:
         - Campaigns
       description: 'Use this endpoint to change the status, visibility and currency of multiple campaigns in one request'
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -3806,7 +3881,7 @@ paths:
                 - fields
   /v2/invoices:
     get:
-      summary: Get Invoices List
+      summary: Get invoices list
       operationId: get-v2-invoices-list
       description: |-
         Fetch all invoices for the organization within a date range. Supports filtering by user, type, and status with pagination.
@@ -3821,6 +3896,7 @@ paths:
       tags:
         - Invoices
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -3970,7 +4046,7 @@ paths:
                         type: number
                         description: Total invoices in org for this utype
     post:
-      summary: Create Invoice
+      summary: Create invoice
       operationId: post-v2-invoices
       responses:
         '200':
@@ -4005,6 +4081,7 @@ paths:
             schema:
               $ref: '#/components/schemas/InvoicesCreate'
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Create invoices for advertiser or publisher
   '/v2/invoices/{id}':
@@ -4015,7 +4092,7 @@ paths:
         in: path
         required: true
     get:
-      summary: Get Invoice By ID
+      summary: Get invoice by ID
       tags:
         - Invoices
       responses:
@@ -4049,9 +4126,10 @@ paths:
       operationId: get-v2-invoice-id
       description: Get Invoice by ID
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     delete:
-      summary: Delete Invoice
+      summary: Delete invoice
       operationId: delete-v2-invoice-id
       responses:
         '200':
@@ -4085,6 +4163,7 @@ paths:
         - your account uses Custodian Payments; delete the invoice in the panel instead
         - your account uses Self Pay and the invoice is in a payout batch; delete it in the panel instead
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Invoices
@@ -4138,7 +4217,7 @@ paths:
         in: query
         description: Custom Payout Field Name
     get:
-      summary: Get Invoice Preview
+      summary: Get invoice preview
       tags:
         - Invoices
       responses:
@@ -4169,11 +4248,12 @@ paths:
       operationId: get-v2-invoice-preview
       description: Get Invoice Preview
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters: []
   '/v2/publishers/{id}/transactions':
     get:
-      summary: Transactions & Payments
+      summary: Transactions & payments
       tags:
         - Invoices
       responses:
@@ -4210,6 +4290,7 @@ paths:
       operationId: get-v2-transactions-&-payments
       description: Get Invoice Preview
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     parameters:
       - schema:
@@ -4220,7 +4301,7 @@ paths:
         description: Publisher ID
   /v2/signupfields/publisher:
     get:
-      summary: Publisher Signup Questions
+      summary: Publisher signup questions
       tags:
         - Manage Publishers
       responses:
@@ -4266,10 +4347,11 @@ paths:
       operationId: get-v2-signupfields-publisher
       description: Get custom signup question fields for publisher
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   /v2/signupfields/advertiser:
     get:
-      summary: Advertiser SignUp Questions
+      summary: Advertiser signup questions
       tags:
         - Manage Advertisers
       responses:
@@ -4315,10 +4397,11 @@ paths:
       operationId: get-v2-signupfields-advertiser
       description: Get custom signup question fields for advertiser
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   /v2/campaigns/access:
     get:
-      summary: Find Campaign Access
+      summary: Find campaign access
       tags:
         - Campaigns
       responses:
@@ -4398,6 +4481,7 @@ paths:
         - &filters[publisherIds][]=28
         - &filters[accessStatus]=pending
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -4442,7 +4526,7 @@ paths:
           name: limit
           description: 'Records per page (default: 100, max: 1000)'
     post:
-      summary: Update Campaign Access
+      summary: Update campaign access
       operationId: post-v2-campaigns-access
       responses:
         '200':
@@ -4469,6 +4553,7 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Bulk assign or remove publisher access to private or permission required campaigns
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -4510,7 +4595,7 @@ paths:
         - Campaigns
   /v2/network/notifications:
     get:
-      summary: Get Notifications
+      summary: Get notifications
       tags:
         - Network
       responses:
@@ -4541,6 +4626,7 @@ paths:
       operationId: get-v2-network-notificatoins
       description: Get Network notifications
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -4566,7 +4652,7 @@ paths:
     parameters: []
   /v2/network/pixellogs:
     get:
-      summary: Pixel Logs
+      summary: Pixel logs
       tags:
         - Network
       responses:
@@ -4700,6 +4786,7 @@ paths:
         - Send either `campaign_ids` or `advertiser_ids`. One of them is required and both cannot be sent together.
         - The date range can be 30 days at most.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -4800,7 +4887,7 @@ paths:
     parameters: []
   /v2/network/postbacklogs:
     get:
-      summary: Debug Postback Logs
+      summary: Debug postback logs
       tags:
         - Network
       responses:
@@ -5319,6 +5406,7 @@ paths:
       operationId: get-v2-postback-logs
       description: Get Debug Postback Logs. The date range can be 30 days at most.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -5426,7 +5514,7 @@ paths:
     parameters: []
   /v2/conversions/bulkUpload:
     post:
-      summary: Bulk Conversion Upload
+      summary: Bulk conversion upload
       tags:
         - Network
       responses:
@@ -5478,6 +5566,7 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Upload Bulk Conversion
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -5487,7 +5576,7 @@ paths:
       operationId: post-v2-conversions-bulkUpload
   /v2/editConv:
     post:
-      summary: Conversion Status Change
+      summary: Conversion status change
       tags:
         - Network
       responses:
@@ -5519,6 +5608,7 @@ paths:
 
         All values are sent as query params. This endpoint works only if the conversion edit API is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: ag9jc94dh7bvf
@@ -5569,7 +5659,7 @@ paths:
     parameters: []
   /v2/jobs:
     get:
-      summary: Find All Jobs
+      summary: Find all jobs
       tags:
         - Network
       responses:
@@ -5599,11 +5689,12 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Use this endpoint to fetch all jobs. At most 1000 jobs are returned
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       operationId: get-v2-jobs
   '/v2/jobs/{id}':
     get:
-      summary: Find Job By Id
+      summary: Find job by ID
       tags:
         - Network
       responses:
@@ -5660,10 +5751,11 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Use this endpoint to fetch job
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       operationId: get-v2-jobs-id
     delete:
-      summary: Delete Job Conversions
+      summary: Delete job conversions
       tags:
         - Network
       responses:
@@ -5710,6 +5802,7 @@ paths:
         - Only jobs uploaded in the last 90 days can be deleted; older jobs return a 400 error (same limit as the Import page in the panel).
         - After the call, the job no longer shows in Find All Jobs. Find Job By Id still returns it with status `deleted`.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       operationId: delete-v2-jobs-id
     parameters:
@@ -5721,7 +5814,7 @@ paths:
         description: Job ID
   '/v2/advertisers/{advertiser_id}/caps':
     get:
-      summary: Find All Advertiser Caps
+      summary: Find all advertiser caps
       operationId: get-v2-advertiser-caps
       responses:
         '200':
@@ -5740,13 +5833,14 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Use this endpoint to fetch all Advertiser's Caps
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: 8mn5dmjab7mpk
       tags:
         - Advertiser Caps
     post:
-      summary: Create Advertiser Cap
+      summary: Create advertiser cap
       operationId: post-v2-create-advertiser-cap
       responses:
         '200':
@@ -5776,6 +5870,7 @@ paths:
 
         At least one of `daily`, `monthly` or `lifetime` must be sent with a value above 1.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -5861,7 +5956,7 @@ paths:
         required: true
         description: Cap's Id
     get:
-      summary: Find an Advertiser Cap
+      summary: Find an advertiser cap
       operationId: get-v2-advertiser-cap
       responses:
         '200':
@@ -5880,13 +5975,14 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Use this endpoint to fetch an advertiser's particular cap.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: gn291pj7qu8py
       tags:
         - Advertiser Caps
     post:
-      summary: Edit Advertiser Cap
+      summary: Edit advertiser cap
       operationId: post-v2-edit-advertiser-cap-cap
       responses:
         '200':
@@ -5915,6 +6011,7 @@ paths:
       tags:
         - Advertiser Caps
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -5974,7 +6071,7 @@ paths:
       x-stoplight:
         id: ge4medo2g3hi6
     delete:
-      summary: Delete Advertiser Cap
+      summary: Delete advertiser cap
       operationId: delete-v2-advertiser-cap
       responses:
         '200':
@@ -6003,12 +6100,13 @@ paths:
         id: 6lci0xp2amnyg
       description: Use this endpoint to delete an adevrtiser's cap.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Advertiser Caps
   /v2/accounts:
     get:
-      summary: Find All Team Members
+      summary: Find all team members
       operationId: get-v2-team-members
       responses:
         '200':
@@ -6108,13 +6206,14 @@ paths:
           name: limit
           description: 'Records per page (default: 1000, max: 1000)'
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: 8028ah65c4a0b
       tags:
         - Team Members
     post:
-      summary: Add Team Member
+      summary: Add team member
       operationId: post-v2-add-team-member
       responses:
         '200':
@@ -6143,6 +6242,7 @@ paths:
       tags:
         - Team Members
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -6203,7 +6303,7 @@ paths:
     parameters: []
   '/v2/accounts/{account_id}':
     get:
-      summary: Find Team Member
+      summary: Find team member
       operationId: get-v2-team-member
       responses:
         '200':
@@ -6269,13 +6369,14 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Use this endpoint to fetch a Team Member.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Team Members
       x-stoplight:
         id: d4ztqwsoomrf7
     post:
-      summary: Edit Team Member
+      summary: Edit team member
       operationId: post-v2-edit-team-member
       responses:
         '200':
@@ -6304,6 +6405,7 @@ paths:
       tags:
         - Team Members
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -6355,7 +6457,7 @@ paths:
         description: Account Id
   /v2/postback:
     get:
-      summary: Get All Postbacks
+      summary: Get all postbacks
       tags:
         - Manage Postbacks
       responses:
@@ -6391,6 +6493,7 @@ paths:
       operationId: get-v2-postback
       description: Find all publishers postback
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -6416,7 +6519,7 @@ paths:
           name: enableFacebookView
           description: Send true to get the Facebook postbacks instead. Works only if the Facebook CAPI integration is enabled for your account
     post:
-      summary: Create Postback
+      summary: Create postback
       operationId: post-v2-postback
       responses:
         '200':
@@ -6451,6 +6554,7 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Add publisher Postback
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Manage Postbacks
@@ -6467,7 +6571,7 @@ paths:
         in: path
         required: true
     get:
-      summary: Get Postback by ID
+      summary: Get postback by ID
       tags:
         - Manage Postbacks
       responses:
@@ -6501,9 +6605,10 @@ paths:
       operationId: get-v2-postback-id
       description: Get Postback by ID
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     patch:
-      summary: Update Postback
+      summary: Update postback
       operationId: patch-v2-postback-id
       responses:
         '200':
@@ -6537,6 +6642,7 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Update Postback
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -6547,7 +6653,7 @@ paths:
       tags:
         - Manage Postbacks
     delete:
-      summary: Delete Postback
+      summary: Delete postback
       operationId: delete-v2-postback-id
       responses:
         '200':
@@ -6576,12 +6682,13 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Delete Postback by ID
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Manage Postbacks
   /v2/smart-link:
     post:
-      summary: Create Smartlink
+      summary: Create smartlink
       operationId: post-v2-smartlink
       responses:
         '200':
@@ -6616,6 +6723,7 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: Add publisher Smartlink
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Manage Smartlinks
@@ -6639,7 +6747,7 @@ paths:
                     - id: 6b20e438209c874b2270f519
                       percentage: 50
     get:
-      summary: Get All Smartlinks
+      summary: Get all smartlinks
       tags:
         - Manage Smartlinks
       responses:
@@ -6672,10 +6780,11 @@ paths:
       operationId: get-v2-smartlink
       description: Find all smartlinks. All smartlinks are returned in one response
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   '/v2/smart-link/{id}':
     delete:
-      summary: Delete smartlink by id
+      summary: Delete smartlink by ID
       operationId: delete-v2-smartlink-id
       responses:
         '200':
@@ -6702,13 +6811,14 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: This smartlink by id
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Manage Smartlinks
       x-stoplight:
         id: 7tplq86eeaxtz
     post:
-      summary: Edit Smartlink by Id
+      summary: Edit smartlink by ID
       operationId: post-v2-smartlink-id
       responses:
         '200':
@@ -6728,6 +6838,7 @@ paths:
       tags:
         - Manage Smartlinks
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -6744,7 +6855,7 @@ paths:
         required: true
         description: Smart link ID
     get:
-      summary: Get Smartlink by Id
+      summary: Get smartlink by ID
       tags:
         - Manage Smartlinks
       responses:
@@ -6930,7 +7041,7 @@ paths:
       description: Use this endpoint to fetch smartlink by `short_id` or `_id`.
   /v2/reports/campaign:
     get:
-      summary: Campaign Report
+      summary: Campaign report
       tags:
         - Reports
       description: |-
@@ -6993,6 +7104,7 @@ paths:
                     $ref: ./models/error.v1.yaml
       operationId: get-v2-reports-campaign
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -7077,7 +7189,7 @@ paths:
           description: Rows per page. Without it, every row is returned
   /v2/reports/publisher:
     get:
-      summary: Publisher Report
+      summary: Publisher report
       tags:
         - Reports
       description: |-
@@ -7140,6 +7252,7 @@ paths:
                     $ref: ./models/error.v1.yaml
       operationId: get-v2-reports-publisher
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -7224,7 +7337,7 @@ paths:
           description: Rows per page. Without it, every row is returned
   /v2/reports/advertiser:
     get:
-      summary: Advertiser Report
+      summary: Advertiser report
       tags:
         - Reports
       description: |-
@@ -7287,6 +7400,7 @@ paths:
                     $ref: ./models/error.v1.yaml
       operationId: get-v2-reports-advertiser
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -7371,7 +7485,7 @@ paths:
           description: Rows per page. Without it, every row is returned
   /v2/reports/daily:
     get:
-      summary: Daily Report
+      summary: Daily report
       tags:
         - Reports
       description: |-
@@ -7431,6 +7545,7 @@ paths:
                     $ref: ./models/error.v1.yaml
       operationId: get-v2-reports-daily
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -7515,7 +7630,7 @@ paths:
           description: Rows per page. Without it, every row is returned
   /v2/reports/goal:
     get:
-      summary: Goal Report
+      summary: Goal report
       tags:
         - Reports
       description: |-
@@ -7585,6 +7700,7 @@ paths:
                     $ref: ./models/error.v1.yaml
       operationId: get-v2-reports-goal
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -7669,7 +7785,7 @@ paths:
           description: Rows per page. Without it, every row is returned
   /v2/reports/custom:
     get:
-      summary: Custom Report
+      summary: Custom report
       tags:
         - Reports
       description: |-
@@ -7764,6 +7880,7 @@ paths:
                     $ref: ./models/error.v1.yaml
       operationId: get-v2-reports-custom
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -7870,6 +7987,7 @@ paths:
 
         Like: `POST /v2/reports/custom?start=2026-12-01&end=2026-12-02`
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -8031,7 +8149,7 @@ paths:
                     $ref: ./models/error.v1.yaml
   /v2/reports/subid:
     get:
-      summary: SUBID Report
+      summary: SUBID report
       tags:
         - Reports
       description: |-
@@ -8117,6 +8235,7 @@ paths:
                     $ref: ./models/error.v1.yaml
       operationId: get-v2-reports-subid
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -8212,6 +8331,7 @@ paths:
 
         Like: `POST /v2/reports/subid?start=2026-12-01&end=2026-12-02`
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -8376,6 +8496,7 @@ paths:
         - `window` in the response shows the first and last hour covered
         - `start` and `end` are not used here
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -8566,6 +8687,7 @@ paths:
       operationId: post-v2-reports-live
       description: Same report as the GET endpoint, with the params sent in a JSON body. Use it when the list of filters is too long for a URL.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -8767,6 +8889,7 @@ paths:
         - At most 12 months in one request, and at most 90 days unless a longer range is enabled for your account. With the 90 day limit, up to 2 months always works, and some 3 month ranges are too long
         - `months` in the response shows the months covered
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -8958,6 +9081,7 @@ paths:
 
         **Send `from` and `to` in the URL, not in the body**, like: `POST /v2/reports/historical?from=2026-10&to=2026-11`
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -9161,6 +9285,7 @@ paths:
 
         Send `compare_start` and `compare_end`. Each KPI then comes with `<kpi>_prev`, `<kpi>_change` and `<kpi>_change_rate` (0.25 means 25% more, `INF` means the previous value was 0), and each row has a `status`: `both`, `new` or `gone`.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -9464,6 +9589,7 @@ paths:
       operationId: post-v2-reports-custom-optimized
       description: Same report as the GET endpoint, with the params sent in a JSON body, dates included. Use it when the list of filters is too long for a URL.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -9739,6 +9865,7 @@ paths:
       operationId: get-v2-reports-glossary
       description: What each report KPI means and how it is calculated. Only the KPIs you can see are listed.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -9787,7 +9914,7 @@ paths:
                     $ref: ./models/error.v1.yaml
   /v2/reports/clicks:
     get:
-      summary: Clicks Report
+      summary: Clicks report
       tags:
         - Reports
       responses:
@@ -10097,6 +10224,7 @@ paths:
 
         The date range can be 31 days at most. To fetch the next page send the `pageToken` from the previous response.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -10164,7 +10292,7 @@ paths:
           description: Only clicks with this exact p1 value (4 to 250 characters)
   /v2/reports/fraud:
     get:
-      summary: Fraud Report
+      summary: Fraud report
       tags:
         - Reports
       description: Fraud Report
@@ -10272,7 +10400,7 @@ paths:
   /v2/reports/adjuststats:
     parameters: []
     post:
-      summary: Adjust Stats
+      summary: Adjust stats
       operationId: post-v2-reports-adjuststats
       responses:
         '200':
@@ -10284,6 +10412,7 @@ paths:
       description: Adjust Stats
       parameters: []
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -10361,7 +10490,7 @@ paths:
         description: ''
   /v2/reports/postback:
     get:
-      summary: Postback Sent Logs
+      summary: Postback sent logs
       tags:
         - Reports
       responses:
@@ -10729,6 +10858,7 @@ paths:
       operationId: get-v2-reports-postback
       description: This api returns the postback sent logs. The date range can be 31 days at most.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -10784,7 +10914,7 @@ paths:
     parameters: []
   /v2/network/conversions:
     get:
-      summary: Conversion Report Logs
+      summary: Conversion report logs
       tags:
         - Reports
       responses:
@@ -11242,6 +11372,7 @@ paths:
 
         The date range can be 60 days at most.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -11326,7 +11457,7 @@ paths:
           description: To see the conversions of a transaction id
   /v2/network/impressions:
     get:
-      summary: Impressions Report Logs
+      summary: Impressions report logs
       tags:
         - Reports
       responses:
@@ -11560,6 +11691,7 @@ paths:
         &fields[]=id
         &fields[]=external_offer_id
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -11617,13 +11749,14 @@ paths:
           description: 'To filter the report for particular advertisers add advertiser id in query parameters like: &adv_ids[]=10&adv_ids[]=20'
   /v2/smtp/send-email:
     post:
-      summary: Send Emails Via SMTP Service
+      summary: Send emails via SMTP service
       description: |-
         This endpoint helps you send your email templates via api.
         This api won't work if you haven't configure smtp in customize section.
       tags:
         - Network
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -11697,7 +11830,7 @@ paths:
         required: true
         description: Campaign ID
     get:
-      summary: Get All Campaign Targetings
+      summary: Get all campaign targetings
       tags:
         - Campaign Targetings
       responses:
@@ -11744,9 +11877,10 @@ paths:
       operationId: targeting-findAll
       description: This endpoint will return the targeting blocks for the campaign
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     post:
-      summary: Create Campaign Targeting
+      summary: Create campaign targeting
       operationId: create-campaign-targeting
       responses:
         '200':
@@ -11777,6 +11911,7 @@ paths:
         - Campaign Targetings
       description: Create Campaign Targeting
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -11859,7 +11994,7 @@ paths:
         required: true
         description: Targeting Block ID
     get:
-      summary: Get Campaign Targeting Rules
+      summary: Get campaign targeting rules
       tags:
         - Campaign Targetings
       responses:
@@ -11901,9 +12036,10 @@ paths:
       operationId: get-v2-campaigns-campId-targetings-id
       description: This endpoint returns the rules for a targeting block
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     delete:
-      summary: Delete Campaign Targeting
+      summary: Delete campaign targeting
       operationId: delete-v2-campaigns-campId-targetings-id
       responses:
         '200':
@@ -11930,11 +12066,12 @@ paths:
                       $ref: ./models/error.v1.yaml
       description: This endpoint will remove the targeting block and its rules
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       tags:
         - Campaign Targetings
     post:
-      summary: Edit Campaign Targeting Block
+      summary: Edit campaign targeting block
       operationId: post-v2-campaigns-campId-targetings-id
       responses:
         '200':
@@ -11954,6 +12091,7 @@ paths:
       tags:
         - Campaign Targetings
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -12001,7 +12139,7 @@ paths:
                   excludedPubIds: []
   /v2/trackingDomains:
     post:
-      summary: Create Tracking Domain
+      summary: Create tracking domain
       operationId: post-v2-trackingDomains
       responses:
         '200':
@@ -12030,6 +12168,7 @@ paths:
       tags:
         - Tracking Domain
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -12064,7 +12203,7 @@ paths:
                   host: track.example.com
                   protocol: https
     get:
-      summary: Fetch Tracking Domain
+      summary: Fetch tracking domain
       operationId: get-v2-trackingDomains
       responses:
         '200':
@@ -12093,6 +12232,7 @@ paths:
       tags:
         - Tracking Domain
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   '/v2/trackingDomains/{domain}':
     parameters:
@@ -12103,7 +12243,7 @@ paths:
         required: true
         description: Domain
     post:
-      summary: Update Tracking Domain
+      summary: Update tracking domain
       operationId: post-v2-trackingDomains-domain
       responses:
         '200':
@@ -12132,6 +12272,7 @@ paths:
       tags:
         - Tracking Domain
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -12158,7 +12299,7 @@ paths:
       x-stoplight:
         id: l3rpvex3ch91w
     delete:
-      summary: Delete Tracking Domain
+      summary: Delete tracking domain
       operationId: delete-v2-trackingDomains-domain
       responses:
         '200':
@@ -12187,6 +12328,7 @@ paths:
       tags:
         - Tracking Domain
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: s11osj9v8smpu
@@ -12211,7 +12353,7 @@ paths:
         required: true
         description: Targeting Rule ID
     post:
-      summary: Edit Targeting Rule
+      summary: Edit targeting rule
       operationId: post-v2-campaigns-campId-targetings-id-rules-ruleId
       responses:
         '200':
@@ -12244,6 +12386,7 @@ paths:
         - Campaign Targetings
       description: Edit a rule inside targeting block
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -12251,7 +12394,7 @@ paths:
             schema:
               $ref: '#/components/schemas/Rule'
     delete:
-      summary: Delete Targeting Rule
+      summary: Delete targeting rule
       operationId: delete-v2-campaigns-campId-targetings-id-rules-ruleId
       responses:
         '200':
@@ -12282,6 +12425,7 @@ paths:
         - Campaign Targetings
       description: 'Delete a targeting rule from a targeting block. Note: If there is only 1 rule inside the block, the targeting block will also be deleted'
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   '/v2/campaigns/{campId}/targetings/{id}/rules':
     parameters:
@@ -12298,7 +12442,7 @@ paths:
         required: true
         description: Targeting Block ID
     post:
-      summary: Add Rules to targeting block
+      summary: Add rules to targeting block
       operationId: post-v2-campaigns-campId-targetings-id-rules
       responses:
         '200':
@@ -12331,6 +12475,7 @@ paths:
         - Campaign Targetings
       description: 'Add rules inside a targeting block. Note: there can be max 100 rules inside a targeting block'
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -12355,7 +12500,7 @@ paths:
         description: ''
   /v2/targetingdata/devices:
     get:
-      summary: Fetch All Devices
+      summary: Fetch all devices
       operationId: get-v2-devices
       responses:
         '200':
@@ -12386,10 +12531,11 @@ paths:
       tags:
         - Targeting Data
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   /v2/targetingdata/os:
     get:
-      summary: Fetch All Operating System
+      summary: Fetch all operating systems
       operationId: get-v2-os
       responses:
         '200':
@@ -12420,10 +12566,11 @@ paths:
       tags:
         - Targeting Data
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   /v2/targetingdata/countries:
     get:
-      summary: Fetch All Countries
+      summary: Fetch all countries
       operationId: get-v2-countries
       responses:
         '200':
@@ -12454,10 +12601,11 @@ paths:
       tags:
         - Targeting Data
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   /v2/targetingdata/regions:
     get:
-      summary: Fetch All Regions
+      summary: Fetch all regions
       operationId: get-v2-regions
       responses:
         '200':
@@ -12508,6 +12656,7 @@ paths:
       tags:
         - Targeting Data
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -12527,7 +12676,7 @@ paths:
           description: Page number for pagination
   /v2/targetingdata/cities:
     get:
-      summary: Fetch All Cities
+      summary: Fetch all cities
       operationId: get-v2-cities
       responses:
         '200':
@@ -12580,6 +12729,7 @@ paths:
       tags:
         - Targeting Data
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -12599,7 +12749,7 @@ paths:
           description: Page number for pagination
   /v2/targetingdata/isps:
     get:
-      summary: Fetch All Isps
+      summary: Fetch all ISPs
       operationId: get-v2-isps
       responses:
         '200':
@@ -12652,6 +12802,7 @@ paths:
       tags:
         - Targeting Data
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -12671,7 +12822,7 @@ paths:
           description: Page number for pagination
   /v2/categories:
     post:
-      summary: Create Category
+      summary: Create category
       operationId: post-v2-categories
       responses:
         '200':
@@ -12713,6 +12864,7 @@ paths:
       tags:
         - Categories
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -12734,7 +12886,7 @@ paths:
                   name: gaming
                   live: true
     get:
-      summary: Fetch All Categories
+      summary: Fetch all categories
       operationId: get-v2-categories
       responses:
         '200':
@@ -12763,6 +12915,7 @@ paths:
       tags:
         - Categories
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   '/v2/categories/{id}':
     parameters:
@@ -12773,7 +12926,7 @@ paths:
         required: true
         description: id
     post:
-      summary: Update Category
+      summary: Update category
       operationId: post-v2-categories-id
       responses:
         '200':
@@ -12811,6 +12964,7 @@ paths:
       tags:
         - Categories
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -12823,7 +12977,7 @@ paths:
       x-stoplight:
         id: ypf9wxi2yk4b1
     get:
-      summary: Fetch Category
+      summary: Fetch category
       operationId: get-v2-categories-id
       responses:
         '200':
@@ -12854,11 +13008,12 @@ paths:
       tags:
         - Categories
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: ulwbi65o5c80y
     delete:
-      summary: Delete Category
+      summary: Delete category
       operationId: delete-v2-categories-id
       responses:
         '200':
@@ -12887,12 +13042,13 @@ paths:
       tags:
         - Categories
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: yn1gik08oz102
   /v2/coupons:
     get:
-      summary: Fetch All Coupon Codes
+      summary: Fetch all coupon codes
       operationId: get-v2-coupons
       responses:
         '200':
@@ -13051,9 +13207,10 @@ paths:
           name: direction
           description: 'Sorting Order <br> - `asc` - Ascending, from A to Z <br> - `desc` - Descending, from Z to A'
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     post:
-      summary: Create Coupon Code
+      summary: Create coupon code
       operationId: post-v2-coupons
       responses:
         '200':
@@ -13084,6 +13241,7 @@ paths:
       tags:
         - Coupons
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -13273,7 +13431,7 @@ paths:
         required: true
         description: coupon code
     get:
-      summary: Fetch Coupon Code
+      summary: Fetch coupon code
       operationId: get-v2-coupon-code
       responses:
         '200':
@@ -13302,11 +13460,12 @@ paths:
       tags:
         - Coupons
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: 2yil4ge4ftlnw
     post:
-      summary: Edit Coupon Code
+      summary: Edit coupon code
       operationId: post-v2-coupon-code
       responses:
         '200':
@@ -13337,6 +13496,7 @@ paths:
       tags:
         - Coupons
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -13521,7 +13681,7 @@ paths:
       x-stoplight:
         id: g4rpsq6ctlz70
     delete:
-      summary: Delete Coupon Code
+      summary: Delete coupon code
       operationId: delete-v2-coupon-code
       responses:
         '200':
@@ -13552,14 +13712,15 @@ paths:
       tags:
         - Coupons
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: 2tbjjsh0jcg7n
   /v2/reports/findConv:
     get:
-      summary: Find Conversion by txn_id
+      summary: Find conversion by txn_id
       tags:
-        - reports
+        - Reports
       responses:
         '200':
           description: OK
@@ -13623,6 +13784,7 @@ paths:
         id: fibzvz3vlv40f
       description: Use this endpoint to find conversion id using txn_id + date
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -13640,7 +13802,7 @@ paths:
           required: true
   /v2/fraudrules:
     get:
-      summary: Get all Fraud Rules
+      summary: Get all fraud rules
       tags:
         - Manage FraudRules
       responses:
@@ -13818,6 +13980,7 @@ paths:
         id: cw80sbp2ill0e
       description: Use this endpoint to get all fraud rules
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content: {}
@@ -13831,7 +13994,7 @@ paths:
           in: query
           name: limit
     post:
-      summary: Create Fraud Rule
+      summary: Create fraud rule
       tags:
         - Manage FraudRules
       responses:
@@ -14079,6 +14242,7 @@ paths:
       x-stoplight:
         id: yib0dgqlbwfob
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -14328,7 +14492,7 @@ paths:
         required: true
         description: Fraud rule ID
     get:
-      summary: Get Fraud Rule
+      summary: Get fraud rule
       tags:
         - Manage FraudRules
       responses:
@@ -14491,9 +14655,10 @@ paths:
         id: 4fmzvpzearh7z
       description: Fetches fraud rule for provided id
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
     patch:
-      summary: Update Fraud Rule
+      summary: Update fraud rule
       tags:
         - Manage FraudRules
       responses:
@@ -14535,6 +14700,7 @@ paths:
         id: 0b0ybcthq4vz6
       description: updates provided fields for fraudrule
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -14703,7 +14869,7 @@ paths:
                   minimum: 0
                   maximum: 1
     delete:
-      summary: Delete Fraud Rule
+      summary: Delete fraud rule
       tags:
         - Manage FraudRules
       responses:
@@ -14745,6 +14911,7 @@ paths:
         id: bg4ygtf33ly7o
       description: Deletes fraudrule for provided id
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   '/v2/campaigns/{campId}/notes':
     parameters:
@@ -14754,7 +14921,7 @@ paths:
         in: path
         required: true
     get:
-      summary: Find All Campaign Notes
+      summary: Find all campaign notes
       tags:
         - Campaigns
       responses:
@@ -14836,6 +15003,7 @@ paths:
       x-stoplight:
         id: ob75899gd8txe
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -14845,7 +15013,7 @@ paths:
               properties: {}
       description: Find All Campaign Notes
     post:
-      summary: Create Campaign Notes
+      summary: Create campaign notes
       tags:
         - Campaigns
       responses:
@@ -14868,6 +15036,7 @@ paths:
       x-stoplight:
         id: t5jcykn4e9vap
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -14883,13 +15052,14 @@ paths:
       description: Create Campaign Notes
   /v2/customfields/campaign:
     get:
-      summary: Get Campaign Custom Fields
+      summary: Get campaign custom fields
       operationId: campaign-customfields-findAll
       tags:
         - Campaigns
       description: |
         Returns the list of custom fields that can be used to filter campaigns. Each custom field includes its key, label, type and any allowed values.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -14919,8 +15089,7 @@ paths:
                           type: string
                         hidden:
                           type: boolean
-                        validation:
-                          nullable: true
+                        validation: {}
                         isConsent:
                           type: boolean
                         options:
@@ -14949,7 +15118,7 @@ paths:
         in: path
         required: true
     get:
-      summary: Find All Publisher Notes
+      summary: Find all publisher notes
       tags:
         - Manage Publishers
       responses:
@@ -15029,6 +15198,7 @@ paths:
                       total: 0
       operationId: get-v2-publishers-pubId-notes
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -15040,7 +15210,7 @@ paths:
         id: 8ihwfmdqrp3fx
       description: Find All Publisher Notes
     post:
-      summary: Create Publisher Notes
+      summary: Create publisher notes
       tags:
         - Manage Publishers
       responses:
@@ -15062,6 +15232,7 @@ paths:
               examples: {}
       operationId: post-v2-publishers-pubId-notes
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -15086,7 +15257,7 @@ paths:
         in: path
         required: true
     get:
-      summary: Find All Advertiser Notes
+      summary: Find all advertiser notes
       tags:
         - Manage Advertisers
       responses:
@@ -15167,6 +15338,7 @@ paths:
       operationId: get-v2-advertisers-advId-notes
       security:
         - {}
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -15178,7 +15350,7 @@ paths:
         id: 96k3h9mg9zdid
       description: Find All Advertiser Notes
     post:
-      summary: Create Advertiser Notes
+      summary: Create advertiser notes
       tags:
         - Manage Advertisers
       responses:
@@ -15200,6 +15372,7 @@ paths:
               examples: {}
       operationId: post-v2-advertisers-advId-notes
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -15231,7 +15404,7 @@ paths:
         required: true
         description: Note ID
     get:
-      summary: Find Campaign Note
+      summary: Find campaign note
       tags:
         - Campaigns
       responses:
@@ -15273,10 +15446,11 @@ paths:
       x-stoplight:
         id: xok8n0poy1znd
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       description: Find Campaign Note
     post:
-      summary: Update Campaign Note
+      summary: Update campaign note
       tags:
         - Campaigns
       responses:
@@ -15299,6 +15473,7 @@ paths:
       x-stoplight:
         id: g2lzfkbaqlfpv
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -15313,7 +15488,7 @@ paths:
                   message: This is updated Message
       description: Update Campaign Note
     delete:
-      summary: Delete Campaign Note
+      summary: Delete campaign note
       tags:
         - Campaigns
       responses:
@@ -15351,7 +15526,7 @@ paths:
         required: true
         description: Note ID
     get:
-      summary: Find Publisher Note
+      summary: Find publisher note
       tags:
         - Manage Publishers
       responses:
@@ -15391,12 +15566,13 @@ paths:
                       id: 67b843d08aacc13e892d2268
       operationId: get-v2-publishers-pubId-notes-noteId
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: oxu1y22f0fh3q
       description: Find Publisher Note
     delete:
-      summary: Delete Publisher Note
+      summary: Delete publisher note
       tags:
         - Manage Publishers
       responses:
@@ -15434,7 +15610,7 @@ paths:
         required: true
         description: Note ID
     get:
-      summary: Find Advertiser Note
+      summary: Find advertiser note
       tags:
         - Manage Advertisers
       responses:
@@ -15474,12 +15650,13 @@ paths:
                       id: 67b843d08aacc13e892d2268
       operationId: get-v2-advertisers-advId-notes-noteId
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       x-stoplight:
         id: mwwwxibc5npiv
       description: Find Advertiser Note
     delete:
-      summary: Delete Advertiser Note
+      summary: Delete advertiser note
       tags:
         - Manage Advertisers
       responses:
@@ -15504,7 +15681,7 @@ paths:
       description: Delete Advertiser Note
   /v2/deals:
     get:
-      summary: Fetch All Deals
+      summary: Fetch all deals
       tags:
         - Deals
       responses:
@@ -15635,6 +15812,7 @@ paths:
           name: status
       description: Use this endpoint to fetch all deals.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   '/v2/deals/{id}':
     parameters:
@@ -15645,7 +15823,7 @@ paths:
         required: true
         description: Deal ID
     get:
-      summary: Fetch Deal
+      summary: Fetch deal
       tags:
         - Deals
       responses:
@@ -15693,10 +15871,11 @@ paths:
         id: chirbsdkn9w8w
       description: Use this endpoint to fetch deal by id.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters: []
     delete:
-      summary: Delete Deal
+      summary: Delete deal
       tags:
         - Deals
       responses:
@@ -15720,6 +15899,7 @@ paths:
         id: 0j93fypq9s4zi
       description: Use this endpoint to delete deal by id.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
   /v2/goals:
     get:
@@ -15729,6 +15909,7 @@ paths:
       operationId: get-v2-goals
       description: Get the goals of up to 30 campaigns in one request.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -15851,6 +16032,7 @@ paths:
       operationId: get-v2-goals-goalId
       description: Get a goal with its payouts without sending the campaign id.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -15968,6 +16150,7 @@ paths:
       operationId: get-v2-allgoals
       description: Get the goals of all campaigns, page by page.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -16059,6 +16242,7 @@ paths:
       operationId: get-v2-caps
       description: Get the caps of multiple campaigns in one request.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -16125,6 +16309,7 @@ paths:
       operationId: get-v2-campaigns-currency-list
       description: Get the currency codes that can be used for campaigns.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -16176,6 +16361,7 @@ paths:
       operationId: post-v2-campaigns-id-tl
       description: Get the tracking links of a campaign for up to 100 publishers in one request.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -16263,6 +16449,7 @@ paths:
       operationId: post-v2-campaigns-campId-assign-categories
       description: Assign categories to a campaign by name. The categories sent replace the existing categories of the campaign. A category that does not exist is created.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -16344,6 +16531,7 @@ paths:
 
         This endpoint works only if the random app name feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -16415,6 +16603,7 @@ paths:
 
         This endpoint works only if the random app name feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -16529,6 +16718,7 @@ paths:
       operationId: get-v2-campaigns-id-creative-names
       description: Get the creative names saved on a campaign.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -16584,6 +16774,7 @@ paths:
       operationId: put-v2-campaigns-id-creative-names
       description: Save the creative names of a campaign. The list sent replaces the existing creative names.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -16665,6 +16856,7 @@ paths:
         - Only the first id of `publisherIds` is used, so send one item for each publisher.
         - Items that fail are listed in `errors` and the rest are still created.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -16776,6 +16968,7 @@ paths:
 
         This endpoint works only if the sampling feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -16891,6 +17084,7 @@ paths:
 
         This endpoint works only if the sampling feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -17129,6 +17323,7 @@ paths:
 
         This endpoint works only if the sampling feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -17239,6 +17434,7 @@ paths:
 
         This endpoint works only if the sampling feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -17452,6 +17648,7 @@ paths:
 
         This endpoint works only if the sampling feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -17514,6 +17711,7 @@ paths:
 
         This endpoint works only if the scaling payout feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -17631,6 +17829,7 @@ paths:
 
         This endpoint works only if the scaling payout feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -17857,6 +18056,7 @@ paths:
 
         This endpoint works only if the scaling payout feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -17975,6 +18175,7 @@ paths:
 
         This endpoint works only if the scaling payout feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -18173,6 +18374,7 @@ paths:
 
         This endpoint works only if the scaling payout feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -18232,6 +18434,7 @@ paths:
       operationId: get-v2-advertisers-advId-caps-usage
       description: Get the lifetime conversions and revenue of an advertiser, with the advertiser cap if one is set. Revenue is in the currency of the advertiser.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -18323,6 +18526,7 @@ paths:
       operationId: get-v2-tag
       description: Get the tags of publishers, advertisers and campaigns.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -18412,6 +18616,7 @@ paths:
       operationId: post-v2-tag
       description: Create a tag for publishers, advertisers or campaigns.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -18511,6 +18716,7 @@ paths:
       operationId: get-v2-tag-id
       description: Get a tag by its name. Send the tag **name** in the path, not the id.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -18598,6 +18804,7 @@ paths:
       operationId: post-v2-tag-id
       description: Update a tag. Both `name` and `module` are required.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -18702,6 +18909,7 @@ paths:
       operationId: delete-v2-tag-id
       description: Delete a tag.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -18757,6 +18965,7 @@ paths:
 
         This endpoint works only if the alerts feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -18867,6 +19076,7 @@ paths:
 
         This endpoint works only if the alerts feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -19217,6 +19427,7 @@ paths:
 
         This endpoint works only if the alerts feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -19377,6 +19588,7 @@ paths:
 
         This endpoint works only if the alerts feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -19719,6 +19931,7 @@ paths:
 
         This endpoint works only if the alerts feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -19777,6 +19990,7 @@ paths:
 
         A campaign or advertiser can have only one list. Delete the existing list before creating a new one.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -19876,6 +20090,7 @@ paths:
       operationId: get-v2-audience-lists
       description: Get all audience lists, newest first.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -19952,6 +20167,7 @@ paths:
       operationId: delete-v2-audience-lists-id
       description: Delete an audience list and remove it from its campaign or advertiser.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -20013,6 +20229,7 @@ paths:
 
         This endpoint works only if the Facebook CAPI integration feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       parameters:
         - schema:
@@ -20125,6 +20342,7 @@ paths:
 
         This endpoint works only if the Facebook CAPI integration feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -20245,6 +20463,7 @@ paths:
 
         This endpoint works only if the Facebook CAPI integration feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -20325,6 +20544,7 @@ paths:
 
         This endpoint works only if the Facebook CAPI integration feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -20437,6 +20657,7 @@ paths:
 
         This endpoint works only if the Facebook CAPI integration feature is enabled for your account.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -20492,6 +20713,7 @@ paths:
 
         A publisher can have one Facebook postback per campaign and event. To list them, use Get Postbacks with `enableFacebookView`.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -20696,6 +20918,7 @@ paths:
       operationId: patch-v2-facebook-postback-id
       description: Update a Facebook postback. `event` and `facebook` are always required.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       requestBody:
         content:
@@ -20901,6 +21124,7 @@ paths:
       operationId: get-v2-verify-api-key
       description: Check that an API key works and see which user and account it belongs to. The response can have more fields than the ones listed here.
       security:
+        - ApiKeyHeader: []
         - API Key Param: []
       responses:
         '200':
@@ -23760,6 +23984,11 @@ components:
               amount:
                 type: number
   securitySchemes:
+    ApiKeyHeader:
+      name: x-api-key
+      type: apiKey
+      in: header
+      description: API key sent in the x-api-key request header
     API Key Param:
       name: apiKey
       type: apiKey
@@ -23767,32 +23996,104 @@ components:
       description: API Key for making the requests
 tags:
   - name: Manage Publishers
-  - name: Campaign Caps
-  - name: Campaigns
-  - name: Incent Offers
+    description: Find, create, edit and delete publishers, including bulk creation and manager assignment. Also covers publisher sub accounts, notes and signup questions.
   - name: Manage Advertisers
-  - name: Network
-  - name: Timelines
-  - name: Landing Pages
-  - name: Payouts
-  - name: Campaign Goal
-  - name: Invoices
+    description: Find, create, update and delete advertisers. Also covers advertiser sub accounts, notes and signup questions.
   - name: Advertiser Caps
-  - name: Team Members
-  - name: Manage Postbacks
-  - name: Manage Smartlinks
-  - name: Reports
+    description: List, create, find, edit and delete caps for an advertiser.
+  - name: Campaigns
+    description: Find, create, edit and delete campaigns, along with thumbnails, tracking settings, tracking links, status and bulk edits, access, notes and categories.
+  - name: Campaign Caps
+    description: List, create, edit and delete caps on a campaign.
+  - name: Campaign Goal
+    description: Get, create, edit and delete the goals of a campaign.
   - name: Campaign Targetings
-  - name: Tracking Domain
-  - name: Targeting Data
-  - name: Categories
-  - name: Coupons
-  - name: reports
-  - name: Manage FraudRules
-  - name: Deals
+    description: Manage the targeting blocks of a campaign and the rules inside each block.
+  - name: Payouts
+    description: Get, add, edit and delete the payouts of a campaign.
+  - name: Landing Pages
+    description: List, create, edit and delete the landing pages of a campaign.
   - name: Campaign Sampling
+    description: Manage the sampling rules of a campaign.
   - name: Campaign Scaling Payouts
+    description: Manage the scaling payouts of a campaign.
+  - name: Incent Offers
+    description: Find incent offers.
+  - name: Timelines
+    description: Get campaign timelines.
+  - name: Categories
+    description: Create, fetch, update and delete categories.
+  - name: Coupons
+    description: Create, fetch, edit and delete coupon codes.
+  - name: Deals
+    description: Fetch and delete deals.
+  - name: Targeting Data
+    description: Fetch the lists of devices, operating systems, countries, regions, cities and ISPs.
   - name: Manage Tags
-  - name: Manage Alerts
+    description: Manage tags.
+  - name: Manage Postbacks
+    description: Get, create, update and delete postbacks.
+  - name: Manage Smartlinks
+    description: Create, get, edit and delete smartlinks.
+  - name: Tracking Domain
+    description: Create, fetch, update and delete tracking domains.
+  - name: Manage FraudRules
+    description: Get, create, update and delete fraud rules.
   - name: Audience Lists
+    description: Manage audience lists.
   - name: Facebook Integration
+    description: Manage the Facebook integration.
+  - name: Reports
+    description: Campaign, publisher, advertiser, daily, goal, custom, SUBID, clicks, fraud, conversion and impression reports, postback sent logs, stats adjustment and lookup of a conversion by txn_id.
+  - name: Invoices
+    description: Get, create, preview and delete invoices, and view publisher transactions and payments.
+  - name: Team Members
+    description: Find, add and edit team members.
+  - name: Network
+    description: 'Network-level operations: login, notifications, pixel and postback debug logs, bulk conversion upload, conversion status change, jobs and sending email through the SMTP service.'
+  - name: Manage Alerts
+    description: Manage alerts.
+x-tagGroups:
+  - name: Publishers
+    tags:
+      - Manage Publishers
+  - name: Advertisers
+    tags:
+      - Manage Advertisers
+      - Advertiser Caps
+  - name: Campaigns and offers
+    tags:
+      - Campaigns
+      - Campaign Caps
+      - Campaign Goal
+      - Campaign Targetings
+      - Payouts
+      - Landing Pages
+      - Campaign Sampling
+      - Campaign Scaling Payouts
+      - Incent Offers
+      - Timelines
+      - Categories
+      - Coupons
+      - Deals
+      - Targeting Data
+      - Manage Tags
+  - name: Tracking and postbacks
+    tags:
+      - Manage Postbacks
+      - Manage Smartlinks
+      - Tracking Domain
+      - Manage FraudRules
+      - Audience Lists
+      - Facebook Integration
+  - name: Reporting
+    tags:
+      - Reports
+  - name: Billing
+    tags:
+      - Invoices
+  - name: Account and network
+    tags:
+      - Team Members
+      - Network
+      - Manage Alerts

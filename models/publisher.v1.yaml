@@ -131,9 +131,8 @@ properties:
   company:
     type: string
   signup_ip:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
     format: ipv4
   tags:
     type: array
@@ -177,9 +176,8 @@ properties:
   currency:
     type: string
   login:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
     format: date-time
     example: '2020-01-07T11:10:09.000Z'
   phone:

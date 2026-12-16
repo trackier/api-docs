@@ -51,9 +51,8 @@ properties:
     items:
       type: number
   fallbackUrl:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
     format: uri
   meta:
     type: object
@@ -111,9 +110,8 @@ properties:
   login_attempts:
     type: integer
   login:
-    type:
-      - string
-      - 'null'
+    type: string
+    nullable: true
     format: date-time
     example: '2020-01-07T11:10:09.000Z'
   phone:

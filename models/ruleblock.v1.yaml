@@ -43,14 +43,12 @@ properties:
       - conversion_goal
       - goal
   publisherIds:
-    type:
-      - array
+    type: array
     items:
       type: string
     nullable: true
   excludedPubIds:
-    type:
-      - array
+    type: array
     items:
       type: string
     nullable: true
@@ -58,8 +56,7 @@ properties:
     type: string
     example: '2021-02-10T07:32:22.023Z'
   modified:
-    type:
-      - string
+    type: string
     nullable: true
   rules:
     type: array

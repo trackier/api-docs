@@ -3,7 +3,7 @@ type: object
 description: Cap schema
 x-tags:
   - Models
-examples:
+x-examples:
   - _id: string
     campaignId: string
     goalId: string
@@ -67,23 +67,19 @@ properties:
   hourly:
     x-stoplight:
       id: o660g8g1g4q9j
-    type:
-      - number
+    type: number
     minimum: 0
   daily:
-    type:
-      - number
-      - 'null'
+    type: number
+    nullable: true
     minimum: 0
   monthly:
-    type:
-      - number
-      - 'null'
+    type: number
+    nullable: true
     minimum: 0
   lifetime:
-    type:
-      - number
-      - 'null'
+    type: number
+    nullable: true
     minimum: 0
   enablePerMinuteCap:
     type: number
